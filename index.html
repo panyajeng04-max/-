@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8">
+  <title>โปรแกรมคำนวณปริมาณน้ำที่ควรดื่ม</title>
+  <style>
+    body {
+      font-family: "Prompt", sans-serif;
+      background: linear-gradient(135deg, #a1c4fd, #c2e9fb);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      margin: 0;
+    }
+
+    .card {
+      background: #ffffffdd;
+      padding: 30px;
+      border-radius: 20px;
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
+      width: 400px;
+      text-align: center;
+      backdrop-filter: blur(10px);
+    }
+
+    h1 {
+      color: #0652dd;
+      margin-bottom: 20px;
+    }
+
+    p {
+      font-size: 16px;
+      color: #333;
+    }
+
+    input {
+      font-size: 18px;
+      padding: 12px;
+      margin: 10px 0;
+      border-radius: 12px;
+      border: 1px solid #74b9ff;
+      width: 100%;
+      box-sizing: border-box;
+      transition: 0.2s;
+    }
+
+    input:focus {
+      outline: none;
+      border-color: #0984e3;
+      box-shadow: 0 0 6px #74b9ff;
+    }
+
+    button {
+      width: 100%;
+      padding: 14px;
+      background: linear-gradient(135deg, #0984e3, #74b9ff);
+      border: none;
+      border-radius: 12px;
+      color: #fff;
+      font-size: 18px;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+
+    button:hover {
+      background: linear-gradient(135deg, #74b9ff, #0984e3);
+      transform: scale(1.02);
+    }
+
+    #result {
+      margin-top: 20px;
+      font-size: 20px;
+      font-weight: bold;
+      color: #2d3436;
+      padding: 15px;
+      border-radius: 12px;
+      background: #f1f9ff;
+      box-shadow: inset 0 0 8px rgba(0, 0, 0, 0.05);
+    }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <h1>💧 คำนวณปริมาณน้ำที่ควรดื่ม</h1>
+    <p>ใส่น้ำหนักตัว (กิโลกรัม):</p>
+    <input type="number" id="weight" placeholder="เช่น 60">
+    <button onclick="calculateWater()">คำนวณ</button>
+    <div id="result"></div>
+  </div>
+
+  <script>
+    function calculateWater() {
+      const weight = parseFloat(document.getElementById("weight").value);
+      const resultDiv = document.getElementById("result");
+
+      if (weight > 0) {
+        const minWater = (weight * 0.03).toFixed(2);
+        const maxWater = (weight * 0.035).toFixed(2);
+
+        resultDiv.innerHTML =
+          `คุณควรดื่มน้ำอย่างน้อย <br><span style="color:#0652dd; font-size:22px;">${minWater} ลิตร</span> 
+           <br>และไม่ควรดื่มเกิน <br><span style="color:#d63031; font-size:22px;">${maxWater} ลิตร</span> ต่อวัน 💧`;
+      } else {
+        resultDiv.innerHTML = "⚠️ กรุณากรอกน้ำหนักที่ถูกต้อง";
+      }
+    }
+  </script>
+</body>
+</html>
